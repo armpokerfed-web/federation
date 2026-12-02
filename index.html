@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Պոկերի Հայկական Ֆեդերացիա ՀԿ — APF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040a1a;color:#fff;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;background:#040a1a;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #222;z-index:10;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900}.logo b{font-size:26px;line-height:1}.logo small{display:block;font-size:9px;letter-spacing:.5px;color:#ccc}
+.logo .bar{width:34px;height:34px;display:flex;overflow:hidden;border-radius:4px}.bar i{flex:1}.bar i:nth-child(1){background:#ccc}.bar i:nth-child(2){background:#e02b2b}.bar i:nth-child(3){background:#2b3fd1}.bar i:nth-child(4){background:#ffc800}
+.lang{display:flex;border:1px solid #c9a94a;border-radius:20px;overflow:hidden;margin-left:auto}.lang button{background:transparent;color:#fff;border:0;padding:8px 10px}.lang button.on{background:#e8c268;color:#000;font-weight:900}
+.join{background:linear-gradient(180deg,#ffe9a3,#c9a227);color:#111;border:0;border-radius:20px;padding:10px 18px;font-weight:900}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+.hero{background:#071a3a;border:1px solid #c9a94a;border-radius:18px;padding:22px 16px;text-align:center}
+.pill{display:inline-block;border:1px solid #e8c268;border-radius:20px;padding:6px 14px;color:#e8c268;font-weight:900;letter-spacing:1px}
+.hero h1{font-size:28px;margin:14px 0 4px}.hero h2{font-size:18px;color:#e8c268;margin:0 0 10px}.hero p{color:#ddd;margin:6px 0}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#ffe9a3,#c9a227);color:#111;border-radius:20px;padding:14px;font-weight:900;margin:14px 0}
+.card{background:#071633;border:1px solid #2a3a5a;border-radius:18px;overflow:hidden;margin:14px 0}
+.card img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#122a55}
+.card .t{padding:14px;text-align:center}.card .t h3{margin:0;font-size:22px}.card .t span{color:#e8c268;font-weight:900;letter-spacing:1px}
+.box{background:#071633;border:1px solid #2a3a5a;border-radius:18px;padding:18px;margin:14px 0}
+.box h2{margin:0 0 8px}.box p{color:#e8d9a8;line-height:1.5}
+label{display:block;color:#e8c268;font-size:12px;margin:14px 0 6px}input{width:100%;background:#040a1a;border:1px solid #5a4d1a;border-radius:10px;padding:13px;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid div{height:170px;border-radius:14px;background:#122a55;display:flex;align-items:center;justify-content:center;border:1px solid #2a3a5a;font-size:30px}
+footer{text-align:center;padding:20px;color:#aaa;font-size:13px;line-height:1.6}.suits{font-size:28px}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo"><div class="bar"><i></i><i></i><i></i><i></i></div><span><b>APF</b><small>ARMENIAN<br>POKER FEDERATION</small></span></div>
+<div class="lang"><button onclick="setL('hy')" id="b-hy" class="on">HY</button><button onclick="setL('ru')" id="b-ru">RU</button><button onclick="setL('en')" id="b-en">EN</button></div>
+<a class="join" href="#join" data-t="join">ԳՐԱՆՑՎԵԼ</a>
+</div>
+<div class="wrap">
+<div class="hero">
+<div class="pill">♠ POKER HAY</div>
+<h1 data-t="title">Պոկերի Հայկական Ֆեդերացիա ՀԿ</h1>
+<h2>ARMENIAN POKER FEDERATION</h2>
+<p data-t="sub">Պոկեր • Մրցաշար • Թիմ</p>
+<a class="btn" href="#join" data-t="join2">ՄԻԱՆԱԼ ՖԵԴԵՐԱՑԻԱՅԻՆ</a>
+</div>
+<div class="card"><img src="president.jpg" alt="HAKOB VARDANYAN"><div class="t"><h3>HAKOB VARDANYAN</h3><span data-t="pres">ՆԱԽԱԳԱՀ</span></div></div>
+<div class="card"><img src="vice.jpg" alt="AREN BEZHANYAN"><div class="t"><h3>AREN BEZHANYAN</h3><span data-t="vice">ՓՈԽՆԱԽԱԳԱՀ</span></div></div>
+<div class="card"><img src="director.jpg" alt="MORIS GEVORGIAN"><div class="t"><h3>MORIS GEVORGIAN</h3><span data-t="dir">ԳՈՐԾԸՆԿԵՐՈՒԹՅՈՒՆՆԵՐԻ ՏՆՕՐԵՆ</span></div></div>
+<div class="box">
+<p style="color:#e8c268;letter-spacing:2px">— <span data-t="member">ԱՆԴԱՄԱԿՑՈՒԹՅՈՒՆ</span></p>
+<h2 data-t="wpf">Պոկերի Հայկական Ֆեդերացիա ՀԿ — WPF անդամ երկիր</h2>
+<p data-t="wpf2">Պոկերի Հայկական Ֆեդերացիա ՀԿ-ն WPF-ի պաշտոնական անդամ երկիր է:</p>
+<a class="btn" href="https://worldpokerfederation.org" target="_blank">WORLDPOKERFEDERATION.ORG ↗</a>
+</div>
+<div class="box" id="join">
+<h2 data-t="form">Միանալ Ֆեդերացիային</h2>
+<p data-t="form2">Լրացրեք անձնական տվյալները և կցեք Ձեր լուսանկարը:</p>
+<form action="mailto:armpokerfed@gmail.com" method="post" enctype="text/plain">
+<label data-t="f1">ԱՆՈՒՆ *</label><input required>
+<label data-t="f2">ԱԶԳԱՆՈՒՆ *</label><input required>
+<label data-t="f3">ՀԵՌԱԽՈՍ *</label><input placeholder="+374" required>
+<label data-t="f4">ԷԼ. ՓՈՍՏ *</label><input type="email" required>
+<label data-t="f5">ԼՈՒՍԱՆԿԱՐ *</label><input type="file" accept="image/*">
+<button class="btn" style="width:100%;border:0" data-t="send">ՈՒՂԱՐԿԵԼ ՀԱ
