@@ -2,61 +2,205 @@
 <html lang="hy">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Պոկերի Հայկական Ֆեդերացիա ՀԿ — Armenian Poker Federation">
 <title>Պոկերի Հայկական Ֆեդերացիա ՀԿ — APF</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#040a1a;color:#fff;font-family:Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-.top{position:sticky;top:0;background:#040a1a;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #222;z-index:10;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900}.logo b{font-size:26px;line-height:1}.logo small{display:block;font-size:9px;letter-spacing:.5px;color:#ccc}
-.logo .bar{width:34px;height:34px;display:flex;overflow:hidden;border-radius:4px}.bar i{flex:1}.bar i:nth-child(1){background:#ccc}.bar i:nth-child(2){background:#e02b2b}.bar i:nth-child(3){background:#2b3fd1}.bar i:nth-child(4){background:#ffc800}
-.lang{display:flex;border:1px solid #c9a94a;border-radius:20px;overflow:hidden;margin-left:auto}.lang button{background:transparent;color:#fff;border:0;padding:8px 10px}.lang button.on{background:#e8c268;color:#000;font-weight:900}
-.join{background:linear-gradient(180deg,#ffe9a3,#c9a227);color:#111;border:0;border-radius:20px;padding:10px 18px;font-weight:900}
-.wrap{max-width:520px;margin:0 auto;padding:14px}
-.hero{background:#071a3a;border:1px solid #c9a94a;border-radius:18px;padding:22px 16px;text-align:center}
-.pill{display:inline-block;border:1px solid #e8c268;border-radius:20px;padding:6px 14px;color:#e8c268;font-weight:900;letter-spacing:1px}
-.hero h1{font-size:28px;margin:14px 0 4px}.hero h2{font-size:18px;color:#e8c268;margin:0 0 10px}.hero p{color:#ddd;margin:6px 0}
-.btn{display:block;text-align:center;background:linear-gradient(180deg,#ffe9a3,#c9a227);color:#111;border-radius:20px;padding:14px;font-weight:900;margin:14px 0}
-.card{background:#071633;border:1px solid #2a3a5a;border-radius:18px;overflow:hidden;margin:14px 0}
-.card img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#122a55}
-.card .t{padding:14px;text-align:center}.card .t h3{margin:0;font-size:22px}.card .t span{color:#e8c268;font-weight:900;letter-spacing:1px}
-.box{background:#071633;border:1px solid #2a3a5a;border-radius:18px;padding:18px;margin:14px 0}
-.box h2{margin:0 0 8px}.box p{color:#e8d9a8;line-height:1.5}
-label{display:block;color:#e8c268;font-size:12px;margin:14px 0 6px}input{width:100%;background:#040a1a;border:1px solid #5a4d1a;border-radius:10px;padding:13px;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid div{height:170px;border-radius:14px;background:#122a55;display:flex;align-items:center;justify-content:center;border:1px solid #2a3a5a;font-size:30px}
-footer{text-align:center;padding:20px;color:#aaa;font-size:13px;line-height:1.6}.suits{font-size:28px}
+:root{color-scheme:dark;--navy:#060e20;--panel:#0b1c38;--gold:#e4c477;--muted:#c5ccda}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:#fff;font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit}
+button,input{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:10px max(20px,calc((100% - 1120px)/2));background:rgba(6,14,32,.97);border-bottom:1px solid #3c3b39}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:.08em;line-height:1.3}
+.brand img{width:54px;height:54px;object-fit:contain}
+.lang{display:flex;margin-left:auto;border:1px solid #796943;border-radius:30px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#fff;padding:7px 10px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#111;font-weight:bold}
+.button{display:inline-block;border:0;border-radius:5px;background:var(--gold);color:#101522;padding:12px 22px;text-decoration:none;font-weight:bold;text-align:center}
+.button:hover{background:#f2d794}
+main{max-width:1120px;margin:auto;padding:0 20px}
+section{scroll-margin-top:90px}
+.hero{text-align:center;padding:64px 20px 70px;background:radial-gradient(ellipse at top,#19365c 0,transparent 70%)}
+.hero-logo{display:block;width:min(290px,70vw);height:290px;max-height:70vw;object-fit:contain;margin:0 auto 22px}
+.eyebrow{color:var(--gold);font-size:.8rem;font-weight:bold;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;letter-spacing:.04em;margin-bottom:12px}
+h2{color:var(--gold);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.25}
+.hero h2{font-size:clamp(1.15rem,2.5vw,1.6rem)}
+.hero p:not(.eyebrow){max-width:650px;margin:0 auto 25px;color:var(--muted);font-size:1.1rem}
+.section{padding:60px 0;border-top:1px solid #25334b}
+.section p{color:var(--muted)}
+.about{max-width:900px}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:28px 0 0;counter-reset:goal}
+.goals li{counter-increment:goal;background:var(--panel);border-left:2px solid var(--gold);padding:16px 18px}
+.goals li::before{content:counter(goal,decimal-leading-zero);color:var(--gold);font-weight:bold;margin-right:14px}
+.wpf{background:var(--panel);padding:35px;border:1px solid #33425a;border-radius:8px}
+.wpf a:not(.button){color:var(--gold)}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.person{padding:25px;background:var(--panel);border-top:2px solid var(--gold)}
+.person h3{margin-bottom:5px;font-size:1.1rem}
+.person p{margin:0;color:var(--gold);font-size:.85rem;font-weight:bold}
+.form-box{max-width:760px;margin:auto}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:bold;font-size:.9rem}
+input:not([type="checkbox"]){display:block;width:100%;margin-top:6px;padding:12px;background:#050d1c;color:#fff;border:1px solid #536078;border-radius:4px}
+input[type="file"]{font-size:.85rem}
+.full{grid-column:1/-1}
+.hint{display:block;color:var(--muted);font-size:.85rem;font-weight:normal;margin-top:5px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin:20px 0}
+.consent input{margin-top:7px}
+.form-box .button{width:100%}
+.form-note{font-size:.9rem;margin-top:15px}
+footer{text-align:center;padding:35px 20px;border-top:1px solid #25334b;color:var(--muted);font-size:.9rem}
+footer p{margin:5px 0}
+footer a{color:var(--gold)}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:15px 0}
+@media(max-width:600px){.top{gap:8px;padding:8px 12px}.brand span{display:none}.brand img{width:44px;height:44px}.top .button{padding:9px 11px;font-size:.8rem}.lang button{padding:7px}.hero{padding:45px 0 55px}.section{padding:42px 0}.goals,.people,.fields{grid-template-columns:1fr}.full{grid-column:auto}.wpf{padding:24px}}
 </style>
 </head>
 <body>
-<div class="top">
-<div class="logo"><div class="bar"><i></i><i></i><i></i><i></i></div><span><b>APF</b><small>ARMENIAN<br>POKER FEDERATION</small></span></div>
-<div class="lang"><button onclick="setL('hy')" id="b-hy" class="on">HY</button><button onclick="setL('ru')" id="b-ru">RU</button><button onclick="setL('en')" id="b-en">EN</button></div>
-<a class="join" href="#join" data-t="join">ԳՐԱՆՑՎԵԼ</a>
-</div>
-<div class="wrap">
-<div class="hero">
-<div class="pill">♠ POKER HAY</div>
-<h1 data-t="title">Պոկերի Հայկական Ֆեդերացիա ՀԿ</h1>
-<h2>ARMENIAN POKER FEDERATION</h2>
-<p data-t="sub">Պոկեր • Մրցաշար • Թիմ</p>
-<a class="btn" href="#join" data-t="join2">ՄԻԱՆԱԼ ՖԵԴԵՐԱՑԻԱՅԻՆ</a>
-</div>
-<div class="card"><img src="president.jpg" alt="HAKOB VARDANYAN"><div class="t"><h3>HAKOB VARDANYAN</h3><span data-t="pres">ՆԱԽԱԳԱՀ</span></div></div>
-<div class="card"><img src="vice.jpg" alt="AREN BEZHANYAN"><div class="t"><h3>AREN BEZHANYAN</h3><span data-t="vice">ՓՈԽՆԱԽԱԳԱՀ</span></div></div>
-<div class="card"><img src="director.jpg" alt="MORIS GEVORGIAN"><div class="t"><h3>MORIS GEVORGIAN</h3><span data-t="dir">ԳՈՐԾԸՆԿԵՐՈՒԹՅՈՒՆՆԵՐԻ ՏՆՕՐԵՆ</span></div></div>
-<div class="box">
-<p style="color:#e8c268;letter-spacing:2px">— <span data-t="member">ԱՆԴԱՄԱԿՑՈՒԹՅՈՒՆ</span></p>
-<h2 data-t="wpf">Պոկերի Հայկական Ֆեդերացիա ՀԿ — WPF անդամ երկիր</h2>
-<p data-t="wpf2">Պոկերի Հայկական Ֆեդերացիա ՀԿ-ն WPF-ի պաշտոնական անդամ երկիր է:</p>
-<a class="btn" href="https://worldpokerfederation.org" target="_blank">WORLDPOKERFEDERATION.ORG ↗</a>
-</div>
-<div class="box" id="join">
-<h2 data-t="form">Միանալ Ֆեդերացիային</h2>
-<p data-t="form2">Լրացրեք անձնական տվյալները և կցեք Ձեր լուսանկարը:</p>
-<form action="mailto:armpokerfed@gmail.com" method="post" enctype="text/plain">
-<label data-t="f1">ԱՆՈՒՆ *</label><input required>
-<label data-t="f2">ԱԶԳԱՆՈՒՆ *</label><input required>
-<label data-t="f3">ՀԵՌԱԽՈՍ *</label><input placeholder="+374" required>
-<label data-t="f4">ԷԼ. ՓՈՍՏ *</label><input type="email" required>
-<label data-t="f5">ԼՈՒՍԱՆԿԱՐ *</label><input type="file" accept="image/*">
-<button class="btn" style="width:100%;border:0" data-t="send">ՈՒՂԱՐԿԵԼ ՀԱ
+<header class="top">
+  <a class="brand" href="#home" aria-label="Armenian Poker Federation">
+    <img src="https://github.com/user-attachments/assets/7adac470-ec32-4134-819a-dc81efe5350b" alt="">
+    <span>ARMENIAN<br>POKER FEDERATION</span>
+  </a>
+  <div class="lang" aria-label="Language">
+    <button type="button" data-lang="hy" aria-pressed="true">ՀԱՅ</button>
+    <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
+    <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+  </div>
+  <a class="button" href="#join" data-t="joinShort">ԱՆԴԱՄԱԿՑԵԼ</a>
+</header>
+<main id="home">
+  <section class="hero">
+    <img class="hero-logo" src="https://github.com/user-attachments/assets/7adac470-ec32-4134-819a-dc81efe5350b" alt="Armenian Poker Federation logo">
+    <p class="eyebrow">ARMENIAN POKER FEDERATION</p>
+    <h1>ARMENIAN POKER FEDERATION</h1>
+    <h2 data-t="title">Պոկերի Հայկական Ֆեդերացիա ՀԿ</h2>
+    <p data-t="intro">Մենք զարգացնում ենք պոկերը որպես ինտելեկտուալ սպորտ՝ ազնիվ խաղ, մասնագիտական մրցաշարեր և ուժեղ համայնք։</p>
+    <a class="button" href="#join" data-t="join">Միանալ Ֆեդերացիային</a>
+  </section>
+  <section class="section about" id="about">
+    <p class="eyebrow" data-t="aboutLabel">ՄԵՐ ՄԱՍԻՆ</p>
+    <h2 data-t="aboutTitle">Ֆեդերացիայի մասին</h2>
+    <p data-t="about1">2006թ. Հայաստանում գրանցվել է «Պոկերի Հայկական Ֆեդերացիա» հասարակական կազմակերպությունը, որի հիմնական նպատակն է զարգացնել պոկերը և այն ներկայացնել խաղի սիրահարներին Պոկերի միջազգային ֆեդերացիայի (IFP) սահմանած մակարդակով։</p>
+    <p data-t="about2">Ֆեդերացիան օրենքով սահմանված կարգով կազմակերպում և մասնակցում է տեղական ու միջազգային ծրագրերի՝ սպորտային պոկերի զարգացման համար, միավորում է շահագրգիռ անձանց մրցաշարերի կազմակերպման, անցկացման և տարածման շուրջ։ Այն պատրաստում է մարզիչներ և մարզիկներ, աջակցում նրանց վերապատրաստմանը և մրցաշարերին մասնակցությանը, կազմակերպում է միջմարզային մրցումներ, ձևավորում հավաքական թիմ և մասնակցում միջազգային մրցումներին։</p>
+    <h2 data-t="goalsTitle">ՊՀՖ խնդիրները</h2>
+    <ol class="goals">
+      <li data-t="goal1">Կազմակերպել և զարգացնել սպորտային պոկերը ողջ երկրում</li>
+      <li data-t="goal2">Կազմակերպել սպորտային պոկերի մրցումներ</li>
+      <li data-t="goal3">Աջակցել մարզիկներին</li>
+      <li data-t="goal4">Պահպանել մարզիկների վարկանիշները</li>
+      <li data-t="goal5">Ընդունել սպորտային պոկերի կառավարման համապատասխան կանոններ</li>
+      <li data-t="goal6">Օգնել և աջակցել պոկերի ակումբներին</li>
+      <li data-t="goal7">Կազմակերպել սպորտային պոկերի դպրոց</li>
+      <li data-t="goal8">Փնտրել հովանավորներ</li>
+    </ol>
+  </section>
+  <section class="section" id="wpf">
+    <div class="wpf">
+      <p class="eyebrow">WORLD POKER FEDERATION</p>
+      <h2 data-t="wpfTitle">Պոկերի Հայկական Ֆեդերացիա ՀԿ — WPF անդամ երկիր</h2>
+      <p data-t="wpfText">Պոկերի Հայկական Ֆեդերացիա ՀԿ-ն WPF-ի պաշտոնական անդամ երկիր է։</p>
+      <a href="https://worldpokerfederation.org/member-nations/armenia/" target="_blank" rel="noopener noreferrer" data-t="wpfLink">Հայաստանը WPF-ի կայքում ↗</a>
+    </div>
+  </section>
+  <section class="section" id="leadership">
+    <p class="eyebrow" data-t="teamLabel">ՄԵՐ ԹԻՄԸ</p>
+    <h2 data-t="teamTitle">Ղեկավարություն</h2>
+    <div class="people">
+      <article class="person"><h3>Hakob Vardanyan</h3><p data-t="president">ՆԱԽԱԳԱՀ</p></article>
+      <article class="person"><h3>Aren Bezhanyan</h3><p data-t="vice">ՓՈԽՆԱԽԱԳԱՀ</p></article>
+      <article class="person"><h3>Moris Gevorgian</h3><p data-t="director">ԳՈՐԾԸՆԿԵՐՈՒԹՅՈՒՆՆԵՐԻ ՏՆՕՐԵՆ</p></article>
+    </div>
+  </section>
+  <section class="section" id="join">
+    <div class="form-box">
+      <p class="eyebrow" data-t="membership">ԱՆԴԱՄԱԿՑՈՒԹՅՈՒՆ</p>
+      <h2 data-t="join">Միանալ Ֆեդերացիային</h2>
+      <p data-t="formIntro">Լրացրեք անդամակցության հայտը և կցեք ձեր լուսանկարը։</p>
+      <form id="membership-form">
+        <div class="fields">
+          <label><span data-t="firstName">ԱՆՈՒՆ *</span><input name="firstName" autocomplete="given-name" required></label>
+          <label><span data-t="lastName">ԱԶԳԱՆՈՒՆ *</span><input name="lastName" autocomplete="family-name" required></label>
+          <label><span data-t="phone">ՀԵՌԱԽՈՍ *</span><input name="phone" type="tel" autocomplete="tel" placeholder="+374" required></label>
+          <label><span data-t="email">ԷԼ. ՓՈՍՏ *</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="full"><span data-t="photo">ԼՈՒՍԱՆԿԱՐ *</span><input name="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required><span class="hint" data-t="photoHint">Փոքր դիմանկար՝ JPG, PNG կամ WebP, մինչև 5 ՄԲ</span></label>
+        </div>
+        <label class="consent"><input name="consent" type="checkbox" required><span data-t="consent">Համաձայն եմ Ֆեդերացիայի կանոններին *</span></label>
+        <button class="button" type="submit" data-t="send">Ուղարկել հայտ գրանցման համար</button>
+        <p class="form-note" data-t="mailNote">Կբացվի ձեր էլ. փոստի ծրագիրը։ Խնդրում ենք լուսանկարը ձեռքով կցել նամակին և ուղարկել այն։</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <p data-t="location">Երևան, Հայաստան</p>
+  <div class="social"><a href="https://instagram.com/pokerhay" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/pokerhay" target="_blank" rel="noopener noreferrer">Facebook</a><a href="mailto:armpokerfed@gmail.com">armpokerfed@gmail.com</a></div>
+  <p data-t="copyright">© 2026 Պոկերի Հայկական Ֆեդերացիա ՀԿ. Բոլոր իրավունքները պաշտպանված են։</p>
+  <p data-t="responsible">Խաղացեք պատասխանատու։ 18+</p>
+</footer>
+<script>
+const translations = {
+  hy: {
+    joinShort:'ԱՆԴԱՄԱԿՑԵԼ', title:'Պոկերի Հայկական Ֆեդերացիա ՀԿ', intro:'Մենք զարգացնում ենք պոկերը որպես ինտելեկտուալ սպորտ՝ ազնիվ խաղ, մասնագիտական մրցաշարեր և ուժեղ համայնք։', join:'Միանալ Ֆեդերացիային',
+    aboutLabel:'ՄԵՐ ՄԱՍԻՆ', aboutTitle:'Ֆեդերացիայի մասին', about1:'2006թ. Հայաստանում գրանցվել է «Պոկերի Հայկական Ֆեդերացիա» հասարակական կազմակերպությունը, որի հիմնական նպատակն է զարգացնել պոկերը և այն ներկայացնել խաղի սիրահարներին Պոկերի միջազգային ֆեդերացիայի (IFP) սահմանած մակարդակով։', about2:'Ֆեդերացիան օրենքով սահմանված կարգով կազմակերպում և մասնակցում է տեղական ու միջազգային ծրագրերի՝ սպորտային պոկերի զարգացման համար, միավորում է շահագրգիռ անձանց մրցաշարերի կազմակերպման, անցկացման և տարածման շուրջ։ Այն պատրաստում է մարզիչներ և մարզիկներ, աջակցում նրանց վերապատրաստմանը և մրցաշարերին մասնակցությանը, կազմակերպում է միջմարզային մրցումներ, ձևավորում հավաքական թիմ և մասնակցում միջազգային մրցումներին։',
+    goalsTitle:'ՊՀՖ խնդիրները', goal1:'Կազմակերպել և զարգացնել սպորտային պոկերը ողջ երկրում', goal2:'Կազմակերպել սպորտային պոկերի մրցումներ', goal3:'Աջակցել մարզիկներին', goal4:'Պահպանել մարզիկների վարկանիշները', goal5:'Ընդունել սպորտային պոկերի կառավարման համապատասխան կանոններ', goal6:'Օգնել և աջակցել պոկերի ակումբներին', goal7:'Կազմակերպել սպորտային պոկերի դպրոց', goal8:'Փնտրել հովանավորներ',
+    wpfTitle:'Պոկերի Հայկական Ֆեդերացիա ՀԿ — WPF անդամ երկիր', wpfText:'Պոկերի Հայկական Ֆեդերացիա ՀԿ-ն WPF-ի պաշտոնական անդամ երկիր է։', wpfLink:'Հայաստանը WPF-ի կայքում ↗', teamLabel:'ՄԵՐ ԹԻՄԸ', teamTitle:'Ղեկավարություն', president:'ՆԱԽԱԳԱՀ', vice:'ՓՈԽՆԱԽԱԳԱՀ', director:'ԳՈՐԾԸՆԿԵՐՈՒԹՅՈՒՆՆԵՐԻ ՏՆՕՐԵՆ',
+    membership:'ԱՆԴԱՄԱԿՑՈՒԹՅՈՒՆ', formIntro:'Լրացրեք անդամակցության հայտը և կցեք ձեր լուսանկարը։', firstName:'ԱՆՈՒՆ *', lastName:'ԱԶԳԱՆՈՒՆ *', phone:'ՀԵՌԱԽՈՍ *', email:'ԷԼ. ՓՈՍՏ *', photo:'ԼՈՒՍԱՆԿԱՐ *', photoHint:'Փոքր դիմանկար՝ JPG, PNG կամ WebP, մինչև 5 ՄԲ', consent:'Համաձայն եմ Ֆեդերացիայի կանոններին *', send:'Ուղարկել հայտ գրանցման համար', mailNote:'Կբացվի ձեր էլ. փոստի ծրագիրը։ Խնդրում ենք լուսանկարը ձեռքով կցել նամակին և ուղարկել այն։', invalidPhoto:'Ընտրեք JPG, PNG կամ WebP լուսանկար՝ մինչև 5 ՄԲ։', subject:'Ֆեդերացիայի անդամակցության հայտ', consentMail:'Համաձայն եմ Ֆեդերացիայի կանոններին։',
+    location:'Երևան, Հայաստան', copyright:'© 2026 Պոկերի Հայկական Ֆեդերացիա ՀԿ. Բոլոր իրավունքները պաշտպանված են։', responsible:'Խաղացեք պատասխանատու։ 18+'
+  },
+  ru: {
+    joinShort:'ВСТУПИТЬ', title:'ОО «Армянская федерация покера»', intro:'Мы развиваем покер как интеллектуальный спорт: честная игра, профессиональные турниры и сильное сообщество.', join:'Вступить в Федерацию',
+    aboutLabel:'О НАС', aboutTitle:'О Федерации', about1:'В 2006 году в Армении была зарегистрирована общественная организация «Армянская федерация покера». Её главная цель — развивать покер и представлять его любителям игры на уровне, установленном Международной федерацией покера (IFP).', about2:'В установленном законом порядке Федерация организует местные и международные программы развития спортивного покера и участвует в них, объединяет заинтересованных лиц для организации, проведения и популяризации турниров. Федерация готовит тренеров и спортсменов, поддерживает их обучение и участие в турнирах, проводит межрегиональные соревнования, формирует сборную и участвует в международных соревнованиях.',
+    goalsTitle:'Задачи Федерации', goal1:'Организация и развитие спортивного покера по всей стране', goal2:'Проведение соревнований по спортивному покеру', goal3:'Помощь спортсменам', goal4:'Ведение рейтингов спортсменов', goal5:'Принятие правил управления спортивным покером', goal6:'Помощь и поддержка покерных клубов', goal7:'Организация школы спортивного покера', goal8:'Поиск спонсоров',
+    wpfTitle:'ОО «Армянская федерация покера» — страна-член WPF', wpfText:'ОО «Армянская федерация покера» официально представляет Армению в WPF.', wpfLink:'Армения на сайте WPF ↗', teamLabel:'НАША КОМАНДА', teamTitle:'Руководство', president:'ПРЕЗИДЕНТ', vice:'ВИЦЕ-ПРЕЗИДЕНТ', director:'ДИРЕКТОР ПО ПАРТНЁРСТВАМ',
+    membership:'ЧЛЕНСТВО', formIntro:'Заполните заявку на членство и приложите фотографию.', firstName:'ИМЯ *', lastName:'ФАМИЛИЯ *', phone:'ТЕЛЕФОН *', email:'ЭЛ. ПОЧТА *', photo:'ФОТОГРАФИЯ *', photoHint:'Небольшой портрет: JPG, PNG или WebP, до 5 МБ', consent:'Я согласен с правилами Федерации *', send:'Отправить заявку на регистрацию', mailNote:'Откроется ваша почтовая программа. Пожалуйста, прикрепите фотографию к письму вручную и отправьте его.', invalidPhoto:'Выберите фотографию JPG, PNG или WebP размером до 5 МБ.', subject:'Заявка на членство в Федерации', consentMail:'Я согласен с правилами Федерации.',
+    location:'Ереван, Армения', copyright:'© 2026 ОО «Армянская федерация покера». Все права защищены.', responsible:'Играйте ответственно. 18+'
+  },
+  en: {
+    joinShort:'JOIN', title:'Armenian Poker Federation NGO', intro:'We develop poker as a mind sport through fair play, professional tournaments and a strong community.', join:'Join the Federation',
+    aboutLabel:'ABOUT US', aboutTitle:'About the Federation', about1:'The Armenian Poker Federation NGO was registered in Armenia in 2006. Its main aim is to develop poker and bring it to enthusiasts at the level established by the International Federation of Poker (IFP).', about2:'In accordance with the law, the Federation organizes and participates in local and international programs to develop sport poker, bringing interested people together to organize, hold and promote tournaments. It trains coaches and athletes, supports their further training and tournament participation, organizes interregional competitions, forms a national team and takes part in international competitions.',
+    goalsTitle:'Our objectives', goal1:'Organize and develop sport poker throughout the country', goal2:'Organize sport poker competitions', goal3:'Support athletes', goal4:'Maintain athlete rankings', goal5:'Adopt appropriate rules for governing sport poker', goal6:'Help and support poker clubs', goal7:'Organize a sport poker school', goal8:'Seek sponsors',
+    wpfTitle:'Armenian Poker Federation NGO — WPF member nation', wpfText:'The Armenian Poker Federation NGO is an official WPF member nation.', wpfLink:'Armenia on the WPF website ↗', teamLabel:'OUR TEAM', teamTitle:'Leadership', president:'PRESIDENT', vice:'VICE PRESIDENT', director:'DIRECTOR OF PARTNERSHIPS',
+    membership:'MEMBERSHIP', formIntro:'Complete the membership application and attach your photo.', firstName:'FIRST NAME *', lastName:'LAST NAME *', phone:'PHONE *', email:'EMAIL *', photo:'PHOTO *', photoHint:'Small portrait: JPG, PNG or WebP, up to 5 MB', consent:'I agree to the Federation’s rules *', send:'Send registration application', mailNote:'Your email app will open. Please attach your photo to the email manually and send it.', invalidPhoto:'Choose a JPG, PNG or WebP photo no larger than 5 MB.', subject:'Federation membership application', consentMail:'I agree to the Federation’s rules.',
+    location:'Yerevan, Armenia', copyright:'© 2026 Armenian Poker Federation NGO. All rights reserved.', responsible:'Play responsibly. 18+'
+  }
+};
+let language = 'hy';
+const form = document.getElementById('membership-form');
+const photo = form.elements.photo;
+function validatePhoto() {
+  const file = photo.files[0];
+  const valid = !file || (['image/jpeg','image/png','image/webp'].includes(file.type) && file.size <= 5 * 1024 * 1024);
+  photo.setCustomValidity(valid ? '' : translations[language].invalidPhoto);
+}
+document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
+  language = button.dataset.lang;
+  document.documentElement.lang = language;
+  document.querySelectorAll('[data-t]').forEach(element => { element.textContent = translations[language][element.dataset.t]; });
+  document.querySelectorAll('[data-lang]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  validatePhoto();
+}));
+photo.addEventListener('change', validatePhoto);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  validatePhoto();
+  if (!form.reportValidity()) return;
+  const t = translations[language];
+  const body = [
+    `${t.firstName.replace(' *','')}: ${form.elements.firstName.value}`,
+    `${t.lastName.replace(' *','')}: ${form.elements.lastName.value}`,
+    `${t.phone.replace(' *','')}: ${form.elements.phone.value}`,
+    `${t.email.replace(' *','')}: ${form.elements.email.value}`,
+    t.consentMail
+  ].join('\n');
+  window.location.href = `mailto:armpokerfed@gmail.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
